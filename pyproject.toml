@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "polymer-chembert"
+version = "0.1.0"
+description = "Fine-tune ChemBERT for multi-target polymer property regression from SMILES."
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "torch>=2.6,<3",
+    "transformers>=4.46,<5",
+    "numpy>=1.26,<3",
+    "pandas>=2.2,<3",
+    "optuna>=4.0,<5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+polymer-train = "polymer_chembert.train:main"
+polymer-predict = "polymer_chembert.predict:main"
+polymer-search = "polymer_chembert.search:main"
+
+[tool.setuptools.packages.find]
+include = ["polymer_chembert*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+norecursedirs = [".venv", ".git"]

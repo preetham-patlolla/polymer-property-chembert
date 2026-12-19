@@ -1,0 +1,10 @@
+.idea/
+.venv/
+__pycache__/
+*.egg-info/
+checkpoints/
+logs/
+*.pt
+*.pth
+*.csv
+best_params.json
